@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Choose a Plan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="plans-page">
+  <h2>Subscription Plans</h2>
+  <div class="plans">
+    <div class="plan">
+      <h3>Free</h3>
+      <p>Apply 1 Internship</p>
+      <button disabled>Default</button>
+    </div>
+    <div class="plan">
+      <h3>Bronze</h3>
+      <p>₹100/month - 3 internships</p>
+      <button onclick="pay(100, 'Bronze')">Subscribe</button>
+    </div>
+    <div class="plan">
+      <h3>Silver</h3>
+      <p>₹300/month - 5 internships</p>
+      <button onclick="pay(300, 'Silver')">Subscribe</button>
+    </div>
+    <div class="plan">
+      <h3>Gold</h3>
+      <p>₹1000/month - Unlimited</p>
+      <button onclick="pay(1000, 'Gold')">Subscribe</button>
+    </div>
+  </div>
+
+  <script>
+    async function pay(amount, plan) {
+      const now = new Date();
+      const istHour = now.getUTCHours() + 5.5;
+      if (istHour < 10 || istHour >= 11) {
+        alert("Payments only allowed between 10–11 AM IST.");
+        return;
+      }
+
+      const username = localStorage.getItem('username');
+      const res = await fetch('/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount, plan, username })
+      });
+
+      const { orderId, key } = await res.json();
+
+      const options = {
+        key,
+        amount: amount * 100,
+        currency: "INR",
+        name: "Internship Portal",
+        description: plan + " Plan Subscription",
+        order_id: orderId,
+        handler: async function (response) {
+          await fetch('/confirm-payment', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...response, username, plan })
+          });
+          alert("Payment successful! Invoice will be sent by email.");
+        }
+      };
+
+      const rzp = new Razorpay(options);
+      rzp.open();
+    }
+  </script>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</body>
+</html>

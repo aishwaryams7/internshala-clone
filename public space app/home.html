@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Internship Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="home-page">
+  <header>
+    <h1>Welcome, <span id="userDisplay"></span></h1>
+    <nav>
+      <a href="profile.html">My Profile</a>
+      <a href="plans.html">Subscribe</a>
+    </nav>
+  </header>
+  <main>
+    <div class="feed" id="feed"></div>
+  </main>
+
+  <script>
+    const username = localStorage.getItem('username');
+    document.getElementById('userDisplay').textContent = username || 'Guest';
+  </script>
+</body>
+</html>

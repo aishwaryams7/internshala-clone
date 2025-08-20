@@ -1,0 +1,10 @@
+{
+  "users": [
+    {
+      "email": "test@example.com",
+      "plan": "Free",
+      "postsToday": 0,
+      "friends": 1
+    }
+  ]
+}

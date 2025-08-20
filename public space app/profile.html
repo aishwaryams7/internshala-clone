@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Profile</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="profile-page">
+  <h2>Post an Update</h2>
+  <form id="postForm">
+    <textarea id="caption" placeholder="Your caption..."></textarea>
+    <input type="file" id="mediaFile" accept="image/*,video/*" />
+    <button type="submit">Post</button>
+  </form>
+
+  <script>
+    document.getElementById('postForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const caption = document.getElementById('caption').value;
+      const file = document.getElementById('mediaFile').files[0];
+      const formData = new FormData();
+      formData.append('caption', caption);
+      formData.append('media', file);
+      formData.append('username', localStorage.getItem('username'));
+
+      const res = await fetch('/upload', {
+        method: 'POST',
+        body: formData
+      });
+
+      const result = await res.json();
+      alert(result.message);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+body {
+  background-color: #0a0a0a;
+  color: #e0f0ff;
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3 {
+  color: #5ab0f7;
+  text-align: center;
+}
+
+.login-box, form, .plans, .feed {
+  background-color: #1a1a1a;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 0 10px rgba(90, 176, 247, 0.5);
+}
+
+input, textarea, button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+input, textarea {
+  background-color: #2a2a2a;
+  color: white;
+}
+
+button {
+  background-color: #5ab0f7;
+  color: #0a0a0a;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #359ae5;
+}
+
+nav a {
+  margin: 0 1rem;
+  color: #5ab0f7;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+.plan {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: #101010;
+  border-left: 4px solid #5ab0f7;
+}
